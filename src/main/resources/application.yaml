@@ -1,9 +1,4 @@
 
-server:
-  error:
-    include-stacktrace: never
-    include-message: always
-
 spring:
   datasource:
     url: jdbc:postgresql://127.0.0.1:5432/postgres
@@ -20,6 +15,10 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  web:
+    error:
+      include-stacktrace: never
+      include-message: always
         #jdbc:
         #  lob:
         #    non_contextual_creation: true

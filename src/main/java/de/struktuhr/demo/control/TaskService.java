@@ -7,7 +7,7 @@ import de.struktuhr.demo.repo.TaskRepo;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
+import java.time.Instant;
 import java.util.List;
 
 @Service
@@ -23,7 +23,7 @@ public class TaskService {
     public TaskDto createTask(TaskDto dto) {
         final Task task = new Task();
         task.setName(dto.name);
-        task.setCreated(new Date());
+        task.setCreated(Instant.now());
         task.setStatus(TaskStatus.NEW);
         final Task savedTask = taskRepo.save(task);
         return convert(savedTask);
@@ -50,7 +50,7 @@ public class TaskService {
     public TaskDto claim(Long id, String owner) {
         final var task = taskRepo.getAndLockById(id);
         if (TaskStatus.NEW.equals(task.getStatus()) && task.getOwner() == null) {
-            task.setClaimed(new Date());
+            task.setClaimed(Instant.now());
             task.setStatus(TaskStatus.CLAIMED);
             task.setOwner(owner);
             final var claimedTask = taskRepo.save(task);
@@ -63,7 +63,7 @@ public class TaskService {
     @Transactional
     public TaskDto finish(Long id) {
         final Task task = taskRepo.getReferenceById(id);
-        task.setFinished(new Date());
+        task.setFinished(Instant.now());
         task.setStatus(TaskStatus.FINISHED);
 
         final Task claimedTask = taskRepo.save(task);

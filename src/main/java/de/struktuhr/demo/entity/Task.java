@@ -2,7 +2,8 @@ package de.struktuhr.demo.entity;
 
 import jakarta.persistence.*;
 
-import java.util.Date;
+import java.time.Instant;
+
 
 @Entity
 public class Task {
@@ -21,14 +22,11 @@ public class Task {
     @Enumerated(EnumType.STRING)
     private TaskStatus status;
 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date created;
+    private Instant created;
 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date claimed;
+    private Instant claimed;
 
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date finished;
+    private Instant finished;
 
     public Long getId() {
         return id;
@@ -70,27 +68,27 @@ public class Task {
         this.status = status;
     }
 
-    public Date getCreated() {
+    public Instant getCreated() {
         return created;
     }
 
-    public void setCreated(Date created) {
+    public void setCreated(Instant created) {
         this.created = created;
     }
 
-    public Date getClaimed() {
+    public Instant getClaimed() {
         return claimed;
     }
 
-    public void setClaimed(Date claimed) {
+    public void setClaimed(Instant claimed) {
         this.claimed = claimed;
     }
 
-    public Date getFinished() {
+    public Instant getFinished() {
         return finished;
     }
 
-    public void setFinished(Date finished) {
+    public void setFinished(Instant finished) {
         this.finished = finished;
     }
 

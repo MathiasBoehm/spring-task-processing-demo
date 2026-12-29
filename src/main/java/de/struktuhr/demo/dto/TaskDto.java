@@ -1,6 +1,6 @@
 package de.struktuhr.demo.dto;
 
-import java.util.Date;
+import java.time.Instant;
 
 public class TaskDto {
 
@@ -14,11 +14,11 @@ public class TaskDto {
 
     public String status;
 
-    public Date created;
+    public Instant created;
 
-    public Date claimed;
+    public Instant claimed;
 
-    public Date finished;
+    public Instant finished;
 
     @Override
     public String toString() {
